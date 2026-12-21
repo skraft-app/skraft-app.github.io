@@ -1,0 +1,7 @@
+{
+ "_comment": "Open Collective's tiers (their legacy id) to the Skraft app's keys: its catalogs name each tier and its sentence (support.tier.<key>). A slug cannot be chosen on Open Collective, an id does not change when the tier is renamed.",
+ "108874": "sandwich",
+ "108875": "dejeuner",
+ "108876": "livre",
+ "108877": "outil"
+}
