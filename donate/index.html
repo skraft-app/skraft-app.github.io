@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function () {
+      var chosen;
+      try { chosen = localStorage.getItem("lang"); } catch (e) {}
+      if (chosen === "fr") { location.replace("/fr/donate/"); return; }
+      if (chosen === "en" || document.referrer.indexOf(location.origin + "/") === 0) return;
+      var langs = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < langs.length; i++) {
+        if (/^fr\b/i.test(langs[i])) { location.replace("/fr/donate/"); return; }
+        if (/^en\b/i.test(langs[i])) return;
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Skraft</title>
+  <meta name="description" content="Skraft is open source, open to all, and only moves forward thanks to your donations. Choose a monthly support or give any amount on Open Collective.">
+  <link rel="canonical" href="https://skraft.app/donate/">
+  <link rel="alternate" hreflang="en" href="https://skraft.app/donate/">
+  <link rel="alternate" hreflang="fr" href="https://skraft.app/fr/donate/">
+  <link rel="alternate" hreflang="x-default" href="https://skraft.app/donate/">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=7">
+  <link rel="stylesheet" href="/donate.css?v=1">
+  <script src="/donate.js?v=1" defer></script>
+  <meta property="og:title" content="Support Skraft">
+  <meta property="og:description" content="Skraft is open source, open to all, and only moves forward thanks to your donations. Choose a monthly support or give any amount on Open Collective.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skraft.app/donate/">
+  <meta property="og:image" content="https://skraft.app/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Skraft, 3D furniture design software: a small oak sideboard modelled in Skraft.">
+  <meta property="og:site_name" content="Skraft">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="donate">
+  <main class="support">
+    <header>
+      <a class="brand" href="/" aria-label="Skraft home page"><img src="/assets/logo.svg" alt="" width="30" height="30">Skraft</a>
+      <a class="lang" href="/fr/donate/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+    </header>
+    <div class="body">
+      <h1>Support Skraft</h1>
+      <p class="pitch">Skraft is open source, open to all and developed independently: it only moves forward thanks to your donations. Every contribution, however small, pays for development time, the next features and the builds for every system.</p>
+      <p class="more"><a href="https://try.skraft.app/guide/en/support.html">Learn more about how Skraft is funded <span aria-hidden="true">↗</span></a></p>
+      <h2>Give every month</h2>
+      <!-- The amounts and links here serve until donate.js reads Open Collective's. -->
+      <div class="tiers">
+        <a class="tier" data-tier="sandwich" href="https://opencollective.com/skraft/contribute/a-sandwich-108874/checkout?interval=month">
+          <strong>A sandwich</strong>
+          <span class="price"><b>€5</b> <small>/ month</small></span>
+          <span class="gain">One dimension mistake avoided and it has paid for itself</span>
+        </a>
+        <a class="tier suggested" data-tier="dejeuner" href="https://opencollective.com/skraft/contribute/a-lunch-108875/checkout?interval=month">
+          <em class="pill">Suggested</em><strong>A lunch</strong>
+          <span class="price"><b>€15</b> <small>/ month</small></span>
+          <span class="gain">One part saved by the cutting diagram, and it's paid for</span>
+        </a>
+        <a class="tier" data-tier="livre" href="https://opencollective.com/skraft/contribute/a-book-108876/checkout?interval=month">
+          <strong>A book</strong>
+          <span class="price"><b>€25</b> <small>/ month</small></span>
+          <span class="gain">One hour of drawing saved a month, and it pays off</span>
+        </a>
+        <a class="tier wide" data-tier="outil" href="https://opencollective.com/skraft/contribute/a-good-tool-108877/checkout?interval=month">
+          <strong>A good tool <em class="pill">Patron</em></strong>
+          <span class="price"><b>€100</b> <small>/ month</small></span>
+          <span class="gain">One working day saved a month, and it is paid off</span>
+        </a>
+      </div>
+      <p class="free"><a data-free href="https://opencollective.com/skraft/contribute/free-donation-108878/checkout">Or give any amount, just once <span aria-hidden="true">↗</span></a></p>
+      <p class="transparency">Donations received and published on Open Collective: every expense is visible there.</p>
+      <section class="backers" hidden>
+        <h2>They support Skraft <span class="totals"></span></h2>
+        <ul class="patrons"></ul>
+        <ul class="donors"></ul>
+        <p class="others"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
