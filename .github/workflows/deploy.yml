@@ -1,5 +1,5 @@
 # Publishes the site with the community's data (scripts/community.py) the Skraft app reads:
-# at each push, and every six hours for the news and donors of Open Collective.
+# at each push, and every two hours for the news and donors of Open Collective.
 # The repository's Pages source must be « GitHub Actions ».
 name: Deploy site
 
@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
