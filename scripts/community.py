@@ -237,15 +237,29 @@ def build(account, folder):
 
 
 def keep_live(folder):
-    """What the live site serves, copied: the data and its thumbnails."""
+    """What the live site serves, copied: the data and its pictures (the news' and the donors')."""
     data = json.loads(get(f"{SITE}/community/community.json"))
-    for item in data.get("news", []):
-        if "image" in item:
-            path = os.path.join(folder, item["image"])
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "wb") as f:
-                f.write(get(f"{SITE}/community/{item['image']}"))
+    people = data.get("donors", []) + [f for t in data.get("tiers", []) for f in t.get("faces", [])]
+    for item, field in [(n, "image") for n in data.get("news", [])] + [(p, "avatar") for p in people]:
+        if field in item and not keep_picture(item[field], folder):
+            del item[field]
     return data
+
+
+def keep_picture(name, folder):
+    """The live site's picture `name`, copied in `folder`. False if it fails."""
+    path = os.path.join(folder, name)
+    if os.path.exists(path):
+        return True
+    try:
+        picture = get(f"{SITE}/community/{name}")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(picture)
+        return True
+    except Exception as e:  # a picture missing is no reason to fail the rest
+        print(f"live picture {name}: {e}", file=sys.stderr)
+        return False
 
 
 def main():
