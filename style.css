@@ -20,6 +20,8 @@
   --hair: #d8d1c6;
   --accent: #d95f00;
   --on-accent: #ffffff;
+  /* The support's, as the app's « Soutenir » button. */
+  --pink: #ec3b7c;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -170,6 +172,9 @@ h1 { font-size: 38px; font-weight: 600; line-height: 1; }
 .block nav a { padding: 9px 4px; border-left: 1px solid var(--rule); font-size: 13px; font-weight: 500; text-align: center; text-decoration: none; white-space: nowrap; }
 .block nav a:first-child { border-left: 0; }
 .block nav a:hover { background: var(--ink); color: var(--paper); }
+.give { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 4px; border-bottom: 1px solid var(--rule); background: var(--pink); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.give:hover { color: #fff; filter: brightness(1.08); }
+.give svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 dl { padding: 5px 18px 3px; font-size: 12.5px; }
 dl div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 dt { color: var(--soft); font: 11px/1.5 var(--mono); }
