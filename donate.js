@@ -5,25 +5,33 @@
   "use strict";
   var VERSION = 1, FACES = 5, PATRONS = 4, DONORS = 6;
   var DATA = "/community/";
-  var fr = document.documentElement.lang === "fr";
-  // The app's texts (locales/fr.yml and en.yml, `support`).
-  var T = fr ? {
-    month: "/ mois", year: "/ an", patron: "Mécène", anonymous: "Anonyme",
+  var lang = document.documentElement.lang;
+  // The app's texts (locales/, `support`).
+  var T = { fr: {
+    decimal: ",", month: "/ mois", year: "/ an", patron: "Mécène", anonymous: "Anonyme",
     none: "Soyez le premier à soutenir Skraft !",
     money: function (v, s) { return v + "\u00a0" + s; },
     people: function (n) { return integer(n) + (n > 1 ? " personnes" : " personne"); },
     donors: function (n) { return integer(n) + (n > 1 ? " donateurs" : " donateur"); },
     received: function (a) { return a + " cette année"; },
     others: function (n) { return "et " + integer(n) + (n > 1 ? " autres" : " autre"); }
-  } : {
-    month: "/ month", year: "/ year", patron: "Patron", anonymous: "Anonymous",
+  }, de: {
+    decimal: ",", month: "/ Monat", year: "/ Jahr", patron: "Förderer", anonymous: "Anonym",
+    none: "Unterstützen Sie Skraft als Erste oder Erster!",
+    money: function (v, s) { return v + "\u00a0" + s; },
+    people: function (n) { return integer(n) + (n === 1 ? " Person" : " Personen"); },
+    donors: function (n) { return integer(n) + " Spender"; },
+    received: function (a) { return a + " in diesem Jahr"; },
+    others: function (n) { return "und " + integer(n) + (n === 1 ? " weiterer" : " weitere"); }
+  }, en: {
+    decimal: ".", month: "/ month", year: "/ year", patron: "Patron", anonymous: "Anonymous",
     none: "Be the first to support Skraft!",
     money: function (v, s) { return s + v; },
     people: function (n) { return integer(n) + (n === 1 ? " person" : " people"); },
     donors: function (n) { return integer(n) + (n === 1 ? " donor" : " donors"); },
     received: function (a) { return a + " this year"; },
     others: function (n) { return "and " + integer(n) + (n === 1 ? " other" : " others"); }
-  };
+  } }[lang];
   var SYMBOLS = { EUR: "€", USD: "$", GBP: "£" };
   var HUES = ["#d97326", "#3a85bd", "#4f9a5f", "#a055b3", "#c44f64", "#3f968e"];
 
@@ -40,7 +48,7 @@
 
   function money(cents, currency) {
     var value = integer(Math.floor(cents / 100)), rest = cents % 100;
-    if (rest) value += (fr ? "," : ".") + String(rest).padStart(2, "0");
+    if (rest) value += T.decimal + String(rest).padStart(2, "0");
     return T.money(value, SYMBOLS[currency] || currency);
   }
 
