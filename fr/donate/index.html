@@ -8,12 +8,13 @@
   <link rel="canonical" href="https://skraft.app/fr/donate/">
   <link rel="alternate" hreflang="en" href="https://skraft.app/donate/">
   <link rel="alternate" hreflang="fr" href="https://skraft.app/fr/donate/">
+  <link rel="alternate" hreflang="de" href="https://skraft.app/de/donate/">
   <link rel="alternate" hreflang="x-default" href="https://skraft.app/donate/">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=8">
-  <link rel="stylesheet" href="/donate.css?v=1">
-  <script src="/donate.js?v=1" defer></script>
+  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/donate.css?v=2">
+  <script src="/donate.js?v=2" defer></script>
   <meta property="og:title" content="Soutenir Skraft">
   <meta property="og:description" content="Skraft est open source, ouvert à tous et n'évolue que grâce à vos dons. Choisissez un soutien mensuel ou faites un don libre sur Open Collective.">
   <meta property="og:type" content="website">
@@ -25,13 +26,17 @@
   <meta property="og:site_name" content="Skraft">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="donate">
   <main class="support">
     <header>
       <a class="brand" href="/fr/" aria-label="Accueil de Skraft"><img src="/assets/logo.svg" alt="" width="30" height="30">Skraft</a>
-      <a class="lang" href="/donate/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a>
+      <nav class="lang" aria-label="Langue">
+        <a href="/donate/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a>
+        <a href="/de/donate/" hreflang="de" lang="de" onclick="try{localStorage.setItem('lang','de')}catch(e){}">Deutsch</a>
+      </nav>
     </header>
     <div class="body">
       <h1>Soutenir Skraft</h1>

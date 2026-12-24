@@ -6,12 +6,13 @@
     (function () {
       var chosen;
       try { chosen = localStorage.getItem("lang"); } catch (e) {}
-      if (chosen === "fr") { location.replace("/fr/"); return; }
+      if (chosen === "fr" || chosen === "de") { location.replace("/" + chosen + "/"); return; }
       if (chosen === "en" || document.referrer.indexOf(location.origin + "/") === 0) return;
       var langs = navigator.languages || [navigator.language || ""];
       for (var i = 0; i < langs.length; i++) {
-        if (/^fr\b/i.test(langs[i])) { location.replace("/fr/"); return; }
-        if (/^en\b/i.test(langs[i])) return;
+        var lang = (/^(en|fr|de)\b/i.exec(langs[i]) || [""])[0].toLowerCase();
+        if (lang === "en") return;
+        if (lang) { location.replace("/" + lang + "/"); return; }
       }
     })();
   </script>
@@ -21,10 +22,11 @@
   <link rel="canonical" href="https://skraft.app/">
   <link rel="alternate" hreflang="en" href="https://skraft.app/">
   <link rel="alternate" hreflang="fr" href="https://skraft.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://skraft.app/de/">
   <link rel="alternate" hreflang="x-default" href="https://skraft.app/">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
   <meta property="og:title" content="Skraft: 3D furniture design software for woodworkers">
   <meta property="og:description" content="Design furniture in 3D, then get its cut list and workshop drawings. Open Source software for woodworkers, in your browser or on your computer.">
   <meta property="og:type" content="website">
@@ -36,6 +38,7 @@
   <meta property="og:site_name" content="Skraft">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
     {
@@ -107,7 +110,10 @@
       </div>
       <aside>
         <header class="name">
-          <a class="lang" href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+          <nav class="lang" aria-label="Language">
+            <a href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+            <a href="/de/" hreflang="de" lang="de" onclick="try{localStorage.setItem('lang','de')}catch(e){}">Deutsch</a>
+          </nav>
           <h1><span class="brand"><img src="/assets/logo.svg" alt="" width="42" height="42">Skraft</span> <span class="tag">A simple 3D modeller <br>on real solids.</span></h1>
           <p class="status">Open Source and in development.</p>
         </header>

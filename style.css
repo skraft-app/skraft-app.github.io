@@ -156,7 +156,7 @@ aside {
   border-right: 1.5px solid var(--rule);
 }
 .name { position: relative; padding: 20px 18px; }
-.lang { position: absolute; top: 8px; right: 10px; color: var(--soft); font: 11px/1.5 var(--mono); }
+.lang { display: flex; gap: 10px; position: absolute; top: 8px; right: 10px; color: var(--soft); font: 11px/1.5 var(--mono); }
 h1 { font-size: 38px; font-weight: 600; line-height: 1; }
 .brand { display: flex; align-items: center; gap: 8px; margin-left: -5px; letter-spacing: -.02em; }
 .tag { display: block; margin-top: 13px; font-size: 18px; font-weight: 400; line-height: 1.28; }

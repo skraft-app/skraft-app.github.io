@@ -6,12 +6,13 @@
     (function () {
       var chosen;
       try { chosen = localStorage.getItem("lang"); } catch (e) {}
-      if (chosen === "fr") { location.replace("/fr/donate/"); return; }
+      if (chosen === "fr" || chosen === "de") { location.replace("/" + chosen + "/donate/"); return; }
       if (chosen === "en" || document.referrer.indexOf(location.origin + "/") === 0) return;
       var langs = navigator.languages || [navigator.language || ""];
       for (var i = 0; i < langs.length; i++) {
-        if (/^fr\b/i.test(langs[i])) { location.replace("/fr/donate/"); return; }
-        if (/^en\b/i.test(langs[i])) return;
+        var lang = (/^(en|fr|de)\b/i.exec(langs[i]) || [""])[0].toLowerCase();
+        if (lang === "en") return;
+        if (lang) { location.replace("/" + lang + "/donate/"); return; }
       }
     })();
   </script>
@@ -21,12 +22,13 @@
   <link rel="canonical" href="https://skraft.app/donate/">
   <link rel="alternate" hreflang="en" href="https://skraft.app/donate/">
   <link rel="alternate" hreflang="fr" href="https://skraft.app/fr/donate/">
+  <link rel="alternate" hreflang="de" href="https://skraft.app/de/donate/">
   <link rel="alternate" hreflang="x-default" href="https://skraft.app/donate/">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=8">
-  <link rel="stylesheet" href="/donate.css?v=1">
-  <script src="/donate.js?v=1" defer></script>
+  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/donate.css?v=2">
+  <script src="/donate.js?v=2" defer></script>
   <meta property="og:title" content="Support Skraft">
   <meta property="og:description" content="Skraft is open source, open to all, and only moves forward thanks to your donations. Choose a monthly support or give any amount on Open Collective.">
   <meta property="og:type" content="website">
@@ -38,13 +40,17 @@
   <meta property="og:site_name" content="Skraft">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="donate">
   <main class="support">
     <header>
       <a class="brand" href="/" aria-label="Skraft home page"><img src="/assets/logo.svg" alt="" width="30" height="30">Skraft</a>
-      <a class="lang" href="/fr/donate/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+      <nav class="lang" aria-label="Language">
+        <a href="/fr/donate/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+        <a href="/de/donate/" hreflang="de" lang="de" onclick="try{localStorage.setItem('lang','de')}catch(e){}">Deutsch</a>
+      </nav>
     </header>
     <div class="body">
       <h1>Support Skraft</h1>
